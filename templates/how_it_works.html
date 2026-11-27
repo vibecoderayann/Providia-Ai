@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how Providia keeps your images safe from AI scrapers.">
+  <title>Providia · How It Works</title>
+  <script>document.documentElement.dataset.theme="light";try{localStorage.removeItem("providia-theme");}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=4">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Providia home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 4.2 5.4v5.9c0 4.7 3.2 8.6 7.8 10.1 4.6-1.5 7.8-5.4 7.8-10.1V5.4z"/><path d="m8.4 12.2 2.5 2.5 4.8-5"/></svg>
+        <span class="brand-name">Providia</span>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="{{ url_for('index') }}">Protect</a>
+        <a href="{{ url_for('how_it_works') }}" aria-current="page">How it works</a>
+        <a href="{{ url_for('evaluation') }}">Evaluation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="doc">
+    <div class="doc-hero">
+      <h1>Protection that is <span style="color: var(--accent-purple);">simple to understand.</span></h1>
+      <p>Providia shields your personal photos, art, and designs so that AI image generators (like Midjourney, Stable Diffusion, or ChatGPT) cannot replicate, clone, or scrape them.</p>
+      <a class="btn btn-brutalist-black btn-large" href="{{ url_for('index') }}">PROTECT A PHOTO NOW ↗</a>
+    </div>
+
+    <section class="doc-section" aria-labelledby="flow-title">
+      <h2 id="flow-title">The 4 Simple Steps</h2>
+      <ol class="flow">
+        <li>
+          <span class="flow-num">01</span>
+          <h3>1. Choose Photo</h3>
+          <p>Select any JPG, PNG, or WEBP photo. It is opened safely on your PC and your original file is never changed.</p>
+        </li>
+        <li>
+          <span class="flow-num">02</span>
+          <h3>2. Pick Strength</h3>
+          <p>Choose between Subtle, Balanced, or Maximum protection depending on how sensitive your picture is.</p>
+        </li>
+        <li>
+          <span class="flow-num">03</span>
+          <h3>3. Apply Invisible Shield</h3>
+          <p>Providia adds tiny microscopic pixel shifts along edges. You won't see them, but AI models get confused and blinded by them.</p>
+        </li>
+        <li>
+          <span class="flow-num">04</span>
+          <h3>4. Test & Download</h3>
+          <p>We test that your photo survives WhatsApp and Instagram compression, create your digital certificate, and let you download the protected photo.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="doc-section">
+      <h2>Digital Proof of Ownership</h2>
+      <div class="brutalist-card stat-lavender" style="margin-bottom: 1.5rem;">
+        <span class="stat-label">AUTHENTICITY CERTIFICATE</span>
+        <div class="stat-main">Tamper-Proof Digital Seal</div>
+        <span class="stat-footer">Instant proof that this photo belongs to you</span>
+      </div>
+      <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+        Whenever Providia protects a photo, it creates a unique digital fingerprint (Ed25519 signature). If anyone later tries to modify, deepfake, or claim your photo as their own, this certificate mathematically proves the tampering.
+      </p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+</html>

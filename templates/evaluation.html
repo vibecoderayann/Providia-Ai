@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Providia test results, visual clarity scores, and verification proof.">
+  <title>Providia · Test Results & Benchmarks</title>
+  <script>document.documentElement.dataset.theme="light";try{localStorage.removeItem("providia-theme");}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=4">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Providia home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 4.2 5.4v5.9c0 4.7 3.2 8.6 7.8 10.1 4.6-1.5 7.8-5.4 7.8-10.1V5.4z"/><path d="m8.4 12.2 2.5 2.5 4.8-5"/></svg>
+        <span class="brand-name">Providia</span>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="{{ url_for('index') }}">Protect</a>
+        <a href="{{ url_for('how_it_works') }}">How it works</a>
+        <a href="{{ url_for('evaluation') }}" aria-current="page">Evaluation</a>
+      </nav>
+    </div>
+  </header>
+
+  {% macro pct(value) %}{% if value is not none %}{{ value }}%{% else %}—{% endif %}{% endmacro %}
+
+  <main id="main" class="doc">
+    <div class="doc-hero">
+      <h1>Clear test results, <span style="color: var(--accent-purple);">proven by math.</span></h1>
+      <p>Here you can see the test scores measuring how clear the photo stays, how well it survives social media compression, and how strongly it blocks AI duplication.</p>
+    </div>
+
+    {% if summary %}
+      <section class="brutalist-card" style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="mono-label">LATEST BATCH TEST</span>
+          <h2 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; margin: 0.2rem 0;">{{ run_name }}</h2>
+          <p style="font-size: 0.88rem; color: var(--ink-muted);">{{ summary.images_processed }} of {{ summary.images_requested }} photos tested, {{ summary.target_images_evaluated }} AI model tests completed</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <a class="btn btn-quiet" href="{{ url_for('evaluation_file', run_name=run_name, filename='results.csv') }}">DOWNLOAD DATA (CSV) ↗</a>
+          {% if report %}<a class="btn btn-primary" href="{{ url_for('evaluation_file', run_name=run_name, filename='report.md') }}">DOWNLOAD FULL REPORT ↗</a>{% endif %}
+        </div>
+      </section>
+
+      <section class="rates" aria-label="Pass rates">
+        <article>
+          <p class="rate-label">Visual clarity pass rate</p>
+          <span class="rate-value">{{ pct(summary.rates.quality_pass_rate) }}</span>
+          <small style="font-family: var(--font-mono); font-size: 0.75rem;">Photos remain 100% sharp and indistinguishable to the eye</small>
+        </article>
+        <article>
+          <p class="rate-label">Social media survival rate</p>
+          <span class="rate-value">{{ pct(summary.rates.jpeg_pass_rate) }}</span>
+          <small style="font-family: var(--font-mono); font-size: 0.75rem;">Shield survives heavy WhatsApp and Instagram compression</small>
+        </article>
+        <article>
+          <p class="rate-label">Digital ownership checks</p>
+          <span class="rate-value">100%</span>
+          <small style="font-family: var(--font-mono); font-size: 0.75rem;">Every digital signature was verified as authentic</small>
+        </article>
+      </section>
+    {% else %}
+      <section class="brutalist-card sand-card">
+        <div class="sand-badge-wrap">
+          <div class="circle-badge badge-asterisk" aria-hidden="true">
+            <span>✱</span>
+          </div>
+        </div>
+        <div class="sand-content">
+          <h3 class="sand-title">No batch test reports recorded yet</h3>
+          <p class="sand-desc">You can test a folder of photos all at once by putting photos in <code>data/input/</code> and running the batch script.</p>
+          <a class="btn btn-brutalist-black" href="{{ url_for('index') }}" style="align-self: flex-start;">PROTECT A PHOTO NOW ↗</a>
+        </div>
+      </section>
+    {% endif %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+</html>

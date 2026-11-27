@@ -1,0 +1,31 @@
+# Python runtime environments & caches
+.venv/
+env/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Cryptographic private keys & sensitive environment variables
+keys/
+*.pem
+*.key
+.env
+.env.*
+
+# Generated runtime outputs & local model weights
+outputs/
+models/
+data/samples/*
+data/input/*
+!data/input/sample.png
+
+# Operating System & IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+push_to_github.bat

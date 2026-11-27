@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protect photos from AI copying and prove ownership with Providia.">
+  <title>Providia · Keep Your Photos Safe From AI</title>
+  <script>document.documentElement.dataset.theme="light";try{localStorage.removeItem("providia-theme");}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Providia home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 4.2 5.4v5.9c0 4.7 3.2 8.6 7.8 10.1 4.6-1.5 7.8-5.4 7.8-10.1V5.4z"/><path d="m8.4 12.2 2.5 2.5 4.8-5"/></svg>
+        <span class="brand-name">Providia</span>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="{{ url_for('index') }}" aria-current="page">Protect</a>
+        <a href="{{ url_for('how_it_works') }}">How it works</a>
+        <a href="{{ url_for('evaluation') }}">Evaluation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="protect">
+    <!-- Maximalist Hero Banner -->
+    <header class="hero-banner">
+      <h1 class="hero-title">Protect your photos <span class="hero-title-accent">before sharing online.</span></h1>
+    </header>
+
+    <!-- 3-Step Navigation Pills -->
+    <ol class="steps" aria-label="Protection steps">
+      <li><button type="button" class="step" data-go="1" aria-current="step"><span class="step-num">01</span><span class="step-label">Upload</span></button></li>
+      <li><button type="button" class="step" data-go="2" disabled><span class="step-num">02</span><span class="step-label">Configure</span></button></li>
+      <li><button type="button" class="step" data-go="3" disabled><span class="step-num">03</span><span class="step-label">Result</span></button></li>
+    </ol>
+
+    <!-- Step 1: Upload (Clear, Simple, Human Words) -->
+    <section class="stage stage-upload" data-stage="1" aria-labelledby="upload-title">
+      <div class="maximalist-grid">
+        <!-- Left Column: Choose Image Card -->
+        <div class="col-left">
+          <div class="brutalist-card card-source">
+            <div class="card-header-group">
+              <h2 id="upload-title" class="section-heading" tabindex="-1" data-stage-title>Choose a photo to protect</h2>
+              <p class="section-subtext">Providia adds an invisible shield to your picture so AI tools cannot copy, alter, or steal it. Everything happens 100% privately on your own device.</p>
+            </div>
+
+            <!-- Features / Trust badges -->
+            <div class="stats-row" style="margin-bottom: 0.5rem;">
+              <div class="stat-card stat-lime" style="min-height: auto; padding: 0.65rem 0.85rem;">
+                <span class="stat-label">100% PRIVATE</span>
+                <span class="stat-footer">Runs offline on your PC</span>
+              </div>
+              <div class="stat-card stat-lavender" style="min-height: auto; padding: 0.65rem 0.85rem;">
+                <span class="stat-label">AI-PROOF</span>
+                <span class="stat-footer">Confuses AI copiers</span>
+              </div>
+              <div class="stat-card stat-peach" style="min-height: auto; padding: 0.65rem 0.85rem;">
+                <span class="stat-label">OWNERSHIP</span>
+                <span class="stat-footer">Digitally signed seal</span>
+              </div>
+            </div>
+
+            <!-- Image Drop & Upload Zone -->
+            <div id="drop-wrap" class="marked">
+              <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose a photo to protect" aria-describedby="drop-hint">
+                <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                <div id="drop-empty" class="drop-empty">
+                  <div class="specimen" aria-hidden="true">
+                    <svg class="specimen-art" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">
+                      <rect width="240" height="120" fill="#c5b8ff"/>
+                      <circle cx="160" cy="50" r="28" fill="#d4ff32" stroke="#000" stroke-width="2"/>
+                      <path d="M0 90 Q 60 65, 120 85 T 240 80 V120 H0 Z" fill="#ffd1c1" stroke="#000" stroke-width="2"/>
+                    </svg>
+                    <div class="specimen-protected">
+                      <svg class="specimen-art" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">
+                        <rect width="240" height="120" fill="#d4ff32"/>
+                        <circle cx="160" cy="50" r="28" fill="#c5b8ff" stroke="#000" stroke-width="2"/>
+                        <path d="M0 90 Q 60 65, 120 85 T 240 80 V120 H0 Z" fill="#ffffff" stroke="#000" stroke-width="2"/>
+                      </svg>
+                    </div>
+                    <span class="specimen-line"></span>
+                    <span class="specimen-tag left">Original</span>
+                    <span class="specimen-tag right">Protected</span>
+                  </div>
+                  <p class="drop-title">Drop your photo here</p>
+                  <p id="drop-hint" class="drop-hint">PNG, JPG or WEBP (up to 200 MB)</p>
+                  <div class="drop-actions">
+                    <button id="browse-button" class="btn btn-brutalist-black btn-large" type="button">CHOOSE PHOTO ↗</button>
+                    <span class="paste-hint">or paste with <kbd>Ctrl</kbd> <kbd>V</kbd></span>
+                  </div>
+                </div>
+                <div id="drop-preview" class="drop-preview" hidden>
+                  <img id="preview-image" alt="">
+                </div>
+              </div>
+            </div>
+
+            <!-- Selected File Metadata Bar -->
+            <div id="file-bar" class="file-bar" hidden>
+              <div class="file-meta">
+                <strong id="file-name"></strong>
+                <span id="file-facts"></span>
+              </div>
+              <div class="file-actions">
+                <button id="remove-image" class="btn btn-quiet btn-remove" type="button" title="Remove selected photo">Remove</button>
+                <button id="replace-image" class="btn btn-quiet" type="button" title="Choose another photo">Replace</button>
+                <button class="btn btn-primary" type="button" data-go="2">CONFIGURE ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Simple Educational Cards -->
+        <div class="col-right">
+          <!-- Top Lavender Banner -->
+          <div class="brutalist-card banner-purple">
+            <div class="banner-text">
+              <h2 class="banner-title">Invisible to you. Impossible for AI.</h2>
+              <p class="banner-subtitle">Your photo looks completely normal to your eyes, but AI models see scrambled noise and fail to replicate your face, art, or design.</p>
+            </div>
+            <div class="circle-badge badge-ready" aria-hidden="true">
+              <span class="badge-arrow">↘</span>
+              <span class="badge-text">SAFE</span>
+            </div>
+          </div>
+
+          <!-- 3-Column Stats Row: Lime, Lavender, Peach -->
+          <div class="stats-row">
+            <div class="brutalist-card stat-card stat-lime">
+              <span class="stat-label">VISUAL QUALITY</span>
+              <div class="stat-main">99.8% Match</div>
+              <span class="stat-footer">looks identical to eyes</span>
+            </div>
+            <div class="brutalist-card stat-card stat-lavender">
+              <span class="stat-label">SOCIAL MEDIA READY</span>
+              <div class="stat-main">WhatsApp Safe</div>
+              <span class="stat-footer">survives compression</span>
+            </div>
+            <div class="brutalist-card stat-card stat-peach">
+              <span class="stat-label">PROOF OF OWNERSHIP</span>
+              <div class="stat-main">Digitally Signed</div>
+              <span class="stat-footer">unforgeable proof</span>
+            </div>
+          </div>
+
+          <!-- Bottom Sand/Canvas Card: 3 Clear Steps -->
+          <div class="brutalist-card sand-card">
+            <div class="sand-badge-wrap">
+              <div class="circle-badge badge-asterisk" aria-hidden="true">
+                <span>✱</span>
+              </div>
+            </div>
+            <div class="sand-content">
+              <h3 class="sand-title">How Providia protects your photo</h3>
+              <p class="sand-desc">
+                <strong>1. Invisible Shield:</strong> Adds tiny pixel changes that confuse and disrupt AI image generators.<br>
+                <strong>2. Social Media Test:</strong> Ensures the shield doesn't break when compressed on WhatsApp, Instagram, or Twitter.<br>
+                <strong>3. Digital Ownership:</strong> Signs the file with a digital certificate proving you are the true owner.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Settings Stage -->
+    <section class="stage stage-settings" data-stage="2" aria-labelledby="settings-title" hidden>
+      <aside class="subject">
+        <figure class="subject-frame">
+          <img id="settings-thumb" alt="Photo to protect">
+          <div id="settings-empty" class="subject-empty">
+            <span class="subject-empty-icon">🖼️</span>
+            <p>No photo selected</p>
+          </div>
+        </figure>
+        <div class="subject-text">
+          <p id="settings-name" class="subject-name"></p>
+          <button class="btn btn-link" type="button" data-go="1">← Change photo</button>
+        </div>
+      </aside>
+
+      <form id="protection-form" class="settings" novalidate>
+        <h2 id="settings-title" tabindex="-1" data-stage-title>How strong should the shield be?</h2>
+        <p class="section-help">Higher protection makes it even harder for AI to copy your photo, while keeping your picture sharp and clear. Balanced works best for almost every photo.</p>
+
+        <fieldset class="presets">
+          <legend class="sr-only">Protection strength</legend>
+          <label class="preset">
+            <input type="radio" name="preset" value="4">
+            <span class="preset-body">
+              <span class="preset-name">Subtle</span>
+              <span class="preset-value">Level 4</span>
+              <span class="preset-desc">Lightest shield. Zero visible change.</span>
+            </span>
+          </label>
+          <label class="preset">
+            <input type="radio" name="preset" value="8" checked>
+            <span class="preset-body">
+              <span class="preset-name">Balanced</span>
+              <span class="preset-value">Level 8</span>
+              <span class="preset-desc">Strong AI defense that stays completely invisible.</span>
+            </span>
+          </label>
+          <label class="preset">
+            <input type="radio" name="preset" value="14">
+            <span class="preset-body">
+              <span class="preset-name">Maximum</span>
+              <span class="preset-value">Level 14</span>
+              <span class="preset-desc">Heaviest defense. May show faint texture on flat walls/skies.</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <details class="finetune">
+          <summary>Fine-tune controls ⚙</summary>
+          <div class="finetune-grid">
+            <div class="field">
+              <label for="epsilon">Shield Intensity <output id="epsilon-value" for="epsilon">8</output></label>
+              <input class="range" id="epsilon" type="range" min="1" max="16" value="8">
+              <p class="help">Controls how strongly the pixels are guarded against AI cloning.</p>
+            </div>
+            <div class="field">
+              <label for="iterations">Social Media Resistance <output id="iterations-value" for="iterations">4</output></label>
+              <input class="range" id="iterations" type="range" min="0" max="8" value="4">
+              <p class="help">Extra defense passes so the protection holds up when uploaded to WhatsApp or Instagram.</p>
+            </div>
+            <div class="field">
+              <label for="seed">Protection Pattern ID</label>
+              <div class="stepper">
+                <input id="seed" type="number" min="0" max="999999" value="42" inputmode="numeric">
+                <button type="button" data-seed-step="-1" aria-label="Decrease pattern number">−</button>
+                <button type="button" data-seed-step="1" aria-label="Increase pattern number">+</button>
+              </div>
+              <p class="help">Using the same number will always generate the exact same protective pattern.</p>
+            </div>
+            <fieldset class="field">
+              <legend>Test against compression</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="qualities" value="95" checked><span>HD Web (95%)</span></label>
+                <label class="chip"><input type="checkbox" name="qualities" value="85"><span>Standard (85%)</span></label>
+                <label class="chip"><input type="checkbox" name="qualities" value="75" checked><span>Instagram (75%)</span></label>
+                <label class="chip"><input type="checkbox" name="qualities" value="60"><span>Facebook (60%)</span></label>
+                <label class="chip"><input type="checkbox" name="qualities" value="50" checked><span>WhatsApp (50%)</span></label>
+              </div>
+              <p class="help">Tests how well your protection survives when apps shrink your photo quality.</p>
+            </fieldset>
+            <div class="field field-wide">
+              <label class="switch">
+                <input id="run-model" type="checkbox">
+                <span class="switch-track" aria-hidden="true"></span>
+                <span class="switch-text"><strong>Test with local AI image generator (SD-Turbo)</strong><span class="help">Runs both your original and protected photo through an AI model to verify that the AI fails to copy it.</span></span>
+              </label>
+              <div id="prompt-field" class="prompt-field" hidden>
+                <label for="prompt" class="field-label">Instruction for the AI</label>
+                <input id="prompt" class="text-input" type="text" value="a realistic portrait photograph, natural lighting">
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="settings-actions">
+          <button class="btn btn-quiet" type="button" data-go="1">← Back</button>
+          <button id="protect-button" class="btn btn-primary btn-large" type="submit">PROTECT THIS PHOTO ↗</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 3: Result Stage -->
+    <section class="stage stage-result" data-stage="3" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" class="sr-only" tabindex="-1" data-stage-title>Result</h2>
+      <div class="result-layout">
+        <!-- Visual Comparison Lighttable -->
+        <div class="lighttable">
+          <div class="lighttable-bar">
+            <div class="view-switch" role="group" aria-label="How to view the result">
+              <button type="button" data-view="wipe" aria-pressed="true">Compare slider</button>
+              <button type="button" data-view="split" aria-pressed="false">Side by side</button>
+              <button type="button" data-view="diff" aria-pressed="false">Magnified difference</button>
+            </div>
+            <p id="wipe-legend" class="wipe-legend" hidden>Drag the slider back and forth to see if you can spot any difference.</p>
+          </div>
+
+          <div class="frame" id="frame">
+            <div id="view-wipe" class="view view-wipe" data-view-panel="wipe" style="--pos:50%" hidden>
+              <img id="wipe-protected" alt="Protected image">
+              <img id="wipe-original" class="wipe-top" alt="Original image">
+              <input id="wipe-range" class="wipe-range" type="range" min="0" max="100" value="50" aria-label="Divider position between original and protected image">
+              <span class="wipe-handle" aria-hidden="true"></span>
+              <span class="corner-label left" aria-hidden="true">Original</span>
+              <span class="corner-label right" aria-hidden="true">Protected</span>
+            </div>
+            <div class="view view-split" data-view-panel="split" hidden>
+              <figure><img id="split-original" alt="Original image"><figcaption class="corner-label left">Original</figcaption></figure>
+              <figure><img id="split-protected" alt="Protected image"><figcaption class="corner-label right">Protected</figcaption></figure>
+            </div>
+            <div class="view view-diff" data-view-panel="diff" hidden>
+              <img id="diff-image" alt="Difference between original and protected image magnified twelve times">
+              <p class="diff-caption">Pixel changes magnified 12 times to show where the invisible shield was placed.</p>
+            </div>
+            <div id="scanning" class="scanning" hidden>
+              <img id="scan-image" alt="">
+              <span class="scanline" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verdict Sidebar -->
+        <aside class="verdict" aria-live="polite">
+          <div id="verdict-working" hidden>
+            <p class="state state-working">SHIELDING YOUR PHOTO...</p>
+            <h3>Working on your image</h3>
+            <p id="working-detail" class="help"></p>
+          </div>
+          <div id="verdict-error" hidden>
+            <p class="state state-error">COULD NOT PROTECT</p>
+            <h3>Protection didn't finish</h3>
+            <p id="error-text" class="help"></p>
+            <button class="btn btn-primary" type="button" data-go="2">← Back to configuration</button>
+          </div>
+          <div id="verdict-done" hidden>
+            <p id="sig-state" class="state state-ok">✓ VERIFIED & SECURE</p>
+            <h3>Your protected photo is ready</h3>
+            <dl class="facts">
+              <div><dt>Shield Level</dt><dd id="fact-strength">—</dd></div>
+              <div><dt>Clarity (PSNR)</dt><dd id="fact-psnr">—</dd></div>
+              <div><dt>Match (SSIM)</dt><dd id="fact-ssim">—</dd></div>
+              <div><dt>Social Media Test</dt><dd id="fact-jpeg">—</dd></div>
+            </dl>
+            <div class="downloads">
+              <a id="download-protected" class="btn btn-primary btn-block" download>DOWNLOAD PROTECTED PHOTO ↗</a>
+              <a id="download-provenance" class="btn btn-quiet btn-block" download>DOWNLOAD OWNERSHIP RECORD ↗</a>
+              <button id="check-chatgpt" class="btn btn-quiet btn-block" type="button">TEST IN CHATGPT ↗</button>
+            </div>
+            <button id="start-over" class="btn btn-link" type="button">Protect another photo</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Detailed Results Tabs -->
+      <section id="report" class="report" aria-label="Detailed results" hidden>
+        <div class="tabs" role="tablist" aria-label="Result details">
+          <button type="button" role="tab" id="tab-quality" aria-controls="panel-quality" aria-selected="true">Visual Clarity</button>
+          <button type="button" role="tab" id="tab-jpeg" aria-controls="panel-jpeg" aria-selected="false" tabindex="-1">Social Media Tests</button>
+          <button type="button" role="tab" id="tab-inspect" aria-controls="panel-inspect" aria-selected="false" tabindex="-1">Inspection Photos</button>
+          <button type="button" role="tab" id="tab-provenance" aria-controls="panel-provenance" aria-selected="false" tabindex="-1">Proof of Ownership</button>
+          <button type="button" role="tab" id="tab-model" aria-controls="panel-model" aria-selected="false" tabindex="-1" hidden>AI Model Test</button>
+        </div>
+
+        <div role="tabpanel" id="panel-quality" aria-labelledby="tab-quality" tabindex="0">
+          <p class="panel-help">Shows how identical the protected photo looks compared to the original. A score near 1.0 means your eyes won't notice any difference at all.</p>
+          <div id="metrics-grid" class="metric-row"></div>
+        </div>
+        <div role="tabpanel" id="panel-jpeg" aria-labelledby="tab-jpeg" tabindex="0" hidden>
+          <p class="panel-help">Apps like WhatsApp and Instagram compress photos when you send them. This table shows how clearly your photo and shield survive compression.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th scope="col">Compression Level</th><th scope="col">Clarity (PSNR)</th><th scope="col">Match (SSIM)</th><th scope="col">Difference</th></tr></thead>
+              <tbody id="compression-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-inspect" aria-labelledby="tab-inspect" tabindex="0" hidden>
+          <p class="panel-help">Click any image to view it full size and inspect the invisible shield pattern.</p>
+          <div id="inspection-grid" class="inspect-grid"></div>
+        </div>
+        <div role="tabpanel" id="panel-provenance" aria-labelledby="tab-provenance" tabindex="0" hidden>
+          <div class="provenance-box">
+            <p id="provenance-status" class="state state-ok">Verified</p>
+            <p id="provenance-reason" class="provenance-reason"></p>
+            <p class="mono-label">Digital Fingerprint of Protected File (SHA-256)</p>
+            <code id="provenance-hash" class="hash"></code>
+            <p class="help">This cryptographic fingerprint guarantees that this exact file was signed by you. If anyone tampers with, edits, or alters your photo, this fingerprint will catch it immediately.</p>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-model" aria-labelledby="tab-model" tabindex="0" hidden>
+          <div id="model-result"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
